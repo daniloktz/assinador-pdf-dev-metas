@@ -1,0 +1,8 @@
+# Allowlist: só entra o que está listado abaixo. PDFs, .exe e compactados ficam fora.
+*
+!.gitignore
+!assinador.py
+!devmetas.ico
+!requirements.txt
+!README.md
+!LICENSE

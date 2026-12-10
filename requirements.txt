@@ -1,0 +1,4 @@
+pyhanko[pkcs11,opentype]>=0.38
+pymupdf>=1.24
+pywin32>=306
+pyinstaller>=6.16
