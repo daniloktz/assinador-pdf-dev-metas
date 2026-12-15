@@ -511,6 +511,9 @@ class App(tk.Tk):
         self.canvas.bind("<MouseWheel>", lambda e: self.ir(-1 if e.delta > 0 else 1))
         self.bind("<Prior>", lambda e: self.ir(-1))  # Page Up
         self.bind("<Next>", lambda e: self.ir(1))    # Page Down
+        # ttk.Button só responde a Espaço: Enter também aciona o botão em foco
+        self.bind_class("TButton", "<Return>", lambda e: e.widget.invoke())
+        self.bind_class("TButton", "<KP_Enter>", lambda e: e.widget.invoke())
 
         lado = ttk.Frame(corpo, padding=10, width=330)
         lado.pack(side="right", fill="y")
@@ -537,6 +540,7 @@ class App(tk.Tk):
         ttk.Label(self.f_token, text="PIN do token:").pack(anchor="w")
         self.pin = ttk.Entry(self.f_token, show="•")
         self.pin.pack(fill="x")
+        self.pin.bind("<Return>", lambda e: self.executar())
 
         self.f_otp = ttk.LabelFrame(lado, text="OTP", padding=6)
         ttk.Label(self.f_otp, text="Nome do assinante:").pack(anchor="w")
@@ -545,10 +549,12 @@ class App(tk.Tk):
         ttk.Label(self.f_otp, text="E-mail do assinante:").pack(anchor="w")
         self.email = ttk.Entry(self.f_otp)
         self.email.pack(fill="x")
+        self.email.bind("<Return>", lambda e: self.mandar_codigo())
         ttk.Button(self.f_otp, text="Enviar código", command=self.mandar_codigo).pack(anchor="w", pady=4)
         ttk.Label(self.f_otp, text="Código recebido:").pack(anchor="w")
         self.codigo = ttk.Entry(self.f_otp)
         self.codigo.pack(fill="x")
+        self.codigo.bind("<Return>", lambda e: self.executar())
 
         self.btn = ttk.Button(lado, text="Assinar", command=self.executar)
         self.status = ttk.Label(lado, text="", wraplength=300, foreground="#064")
