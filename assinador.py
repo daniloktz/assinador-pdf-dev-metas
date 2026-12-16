@@ -47,6 +47,7 @@ from tkinter import filedialog, messagebox, ttk
 import pymupdf
 from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
 from pyhanko.sign import fields, signers
+from pyhanko.sign.signers.pdf_byterange import BuildProps
 from pyhanko.stamp import StaticStampStyle
 
 # Drivers PKCS#11 conhecidos: usa todos os que existirem no PC.
@@ -58,6 +59,7 @@ LINK_DRIVER = "https://www.ssl.com/pt/como/download-do-safenet-para-certificados
 FONTE = r"C:\Windows\Fonts\segoeui.ttf"  # parecida com a Myriad do Acrobat
 FONTE_B = r"C:\Windows\Fonts\segoeuib.ttf"
 PRODUTO = "ASSINADOR PDF DEV METAS"
+VERSAO = "1.0.2"
 VERMELHO = (0.78, 0.06, 0.13)
 CINZA = (0.35, 0.35, 0.35)
 PASTA_APP = os.path.join(os.environ.get("APPDATA", "."), "AssinadorPDF")
@@ -360,7 +362,8 @@ def _uma(atual, pagina, caixa, signer, meta, textos, pasta):
     campo = "Assinatura_" + dt.datetime.now().strftime("%Y%m%d%H%M%S_") + secrets.token_hex(2)
     w = IncrementalPdfFileWriter(atual, strict=False)
     fields.append_signature_field(w, fields.SigFieldSpec(campo, on_page=pagina, box=caixa))
-    pdf_signer = signers.PdfSigner(dataclasses.replace(meta, field_name=campo), signer=signer,
+    pdf_signer = signers.PdfSigner(dataclasses.replace(  # app_build_props: "criada usando ..." no Acrobat
+        meta, field_name=campo, app_build_props=BuildProps(name=PRODUTO, revision=VERSAO)), signer=signer,
                                    stamp_style=carimbo(caixa, *textos(), pasta))
     saida = io.BytesIO()
     pdf_signer.sign_pdf(w, output=saida)
